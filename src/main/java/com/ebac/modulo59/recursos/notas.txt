@@ -1,0 +1,29 @@
+Ejecutar los siguientes comando para iniciar los servicios de Docker
+----------------------
+docker run --rm --name mysql -e MYSQL_ROOT_PASSWORD=root -d -p 3306:3306 mysql
+docker run --rm --name adminer -d -p 8080:8080 adminer
+
+Creamos el modulo59 en nuestro SQL
+
+CREATE
+*************
+    CREATE TABLE usuarios (
+        idUsuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        nombre VARCHAR(100),
+        edad INT
+    );
+
+    CREATE TABLE direcciones (
+        idDireccion INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        idUsuario INT NOT NULL,
+        calle VARCHAR(100),
+        numero INT,
+        estado VARCHAR(100)
+    );
+
+    CREATE TABLE telefonos (
+        idTelefono INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        idUsuario INT NOT NULL,
+        numero VARCHAR(100),
+        tipo VARCHAR(100)
+    );
